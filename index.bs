@@ -479,13 +479,19 @@ To determine geographic north (or true north) heading, add the appropriate <a>de
 By convention, declination is positive when magnetic north is east of true north, and negative when it is to the west. You can get real time value for <a>magnetic declination</a> e.g. using the <a href="https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml">Magnetic declination calculator</a>
 provided by the National Oceanic and Atmospheric Administration (NOAA).
 
-The magnetic north is calculated as follows:
+In a module script, wait for the first reading to calculate the magnetic heading:
 
 <div class="example">
   <pre highlight="js">
-    let sensor = new Magnetometer();
-    sensor.start();
-    let heading = Math.atan2(sensor.y, sensor.x) * (180 / Math.PI);
+    const heading = await new Promise((resolve, reject) => {
+      const sensor = new Magnetometer();
+      sensor.onreading = () => {
+        resolve(Math.atan2(sensor.y, sensor.x) * (180 / Math.PI));
+        sensor.stop();
+      };
+      sensor.onerror = event => reject(event.error);
+      sensor.start();
+    });
     console.log('Heading in degrees: ' + heading);
   </pre>
 </div>
