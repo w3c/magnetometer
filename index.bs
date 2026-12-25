@@ -414,13 +414,11 @@ The [=per-type virtual sensor metadata=] [=map=] must have the following [=map/e
     :: A [=sensor reading=] or **undefined**
 
     1.  Let |reading| be the result of [=parse XYZ reading=] with |parameters|.
-    1.  If |reading| is **undefined**.
-        1.  Return **undefined**.
+    1.  If |reading| is **undefined**, return **undefined**.
     1.  Let |keys| be the [=/list=] « "`xBias`", "`yBias`", "`zBias`" ».
-    1.  [=list/For each=] |key| of |keys|
+    1.  [=list/For each=] |key| of |keys|:
         1.  Let |value| be the result of invoking [=parse single-value number reading=] with |parameters| and |key|.
-            1.  If |value| is **undefined**.
-                1.  Return **undefined**.
+        1.  If |value| is **undefined**, return **undefined**.
         1.  [=map/Set=] |reading|[|key|] to |value|[|key|].
     1.  Return |reading|.
 </div>
