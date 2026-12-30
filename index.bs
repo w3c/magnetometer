@@ -197,7 +197,7 @@ The <dfn id="magnetometer-sensor-type">Magnetometer</dfn> <a>sensor type</a> has
  : [=powerful feature/Permission revocation algorithm=]
  :: Invoke the [=generic sensor permission revocation algorithm=] with "<code><a permission>magnetometer</a></code>".
  : [=Virtual sensor type=]
- :: "<code><a data-lt="magnetometer virtual sensor type">magnetometer</a></code>"
+ :: "<code><dfn data-lt="magnetometer virtual sensor type">magnetometer</dfn></code>"
 
 The [=latest reading=] for a {{Sensor}} whose [=sensor type=] is [=Magnetometer=] must include:
  - Three [=map/entries=] whose [=map/keys=] are "x", "y", "z" and whose [=map/values=] contain <a>magnetic field</a> about the corresponding axes.
